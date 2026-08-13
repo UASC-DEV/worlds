@@ -36,6 +36,7 @@ public final class WorldCommand extends BrigadierCommand {
                 .then(WorldInfoCommand.create(plugin))
                 .then(WorldListCommand.create(plugin))
                 .then(WorldLoadCommand.create(plugin))
+                .then(WorldReloadCommand.create(plugin))
                 .then(WorldRecreateCommand.create(plugin))
                 .then(WorldRegenerateCommand.create(plugin))
                 .then(WorldSaveCommand.create(plugin))

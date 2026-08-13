@@ -65,6 +65,17 @@ public class PaperLevelView {
     }
 
     public Optional<World> getTarget(final World world, final PortalType type) {
+        final var linked = plugin.portalLinks().target(world.key(), type);
+        if (linked.isPresent()) {
+            final var key = linked.get();
+            final var target = plugin.getServer().getWorld(key);
+            if (target != null) return Optional.of(target);
+            plugin.load(key).whenComplete((loaded, throwable) -> {
+                if (throwable != null)
+                    plugin.getComponentLogger().warn("Failed to load portal target {}", key, throwable);
+            });
+            return Optional.empty();
+        }
         return switch (type) {
             case NETHER -> switch (world.getEnvironment()) {
                 case NORMAL, CUSTOM, THE_END -> findRelatedWorld(world, World.Environment.NETHER);

@@ -1,0 +1,22 @@
+# Portal link overrides.
+#
+# Configure which world a nether or end portal leads to, per source world.
+# A configured link takes priority over the automatic namespace-based linking.
+# The target must be a registered world; if it is not loaded yet it will be
+# loaded on demand when a portal is used.
+#
+# The file is read at startup; after editing, run '/world reload' to apply the changes.
+#
+# Sections:
+#   nether:  source world key -> target world key  (for nether portals)
+#   end:     source world key -> target world key  (for end portals)
+
+# nether:
+#   minecraft:overworld: minecraft:the_nether_new
+#   minecraft:the_nether: minecraft:overworld
+#
+# end:
+#   minecraft:overworld: minecraft:the_end
+
+nether: {}
+end: {}

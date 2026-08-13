@@ -53,6 +53,7 @@ paper {
                 "worlds.command.info",
                 "worlds.command.list",
                 "worlds.command.load",
+                "worlds.command.reload",
                 "worlds.command.recreate",
                 "worlds.command.regenerate",
                 "worlds.command.save",
@@ -97,6 +98,7 @@ paper {
         register("worlds.command.info") { children = listOf("worlds.command") }
         register("worlds.command.list") { children = listOf("worlds.command") }
         register("worlds.command.load") { children = listOf("worlds.command") }
+        register("worlds.command.reload") { children = listOf("worlds.command") }
         register("worlds.command.recreate") { children = listOf("worlds.command") }
         register("worlds.command.regenerate") { children = listOf("worlds.command") }
         register("worlds.command.save") { children = listOf("worlds.command") }

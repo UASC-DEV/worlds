@@ -24,6 +24,7 @@ import net.thenextlvl.worlds.listener.PortalListener;
 import net.thenextlvl.worlds.listener.TeleportListener;
 import net.thenextlvl.worlds.listener.WorldListener;
 import net.thenextlvl.worlds.model.MessageMigrator;
+import net.thenextlvl.worlds.model.PortalLinks;
 import net.thenextlvl.worlds.version.PluginVersionChecker;
 import net.thenextlvl.worlds.versions.PluginAccess;
 import net.thenextlvl.worlds.versions.VersionHandler;
@@ -72,6 +73,7 @@ public final class WorldsPlugin extends JavaPlugin implements PluginAccess, Worl
     private final ModernWorldRegistry modernWorldRegistry = new ModernWorldRegistry(this);
     private final SimpleWorldRegistry worldRegistry = new SimpleWorldRegistry(this);
     private final SimpleOperationScheduler worldOperationScheduler = new SimpleOperationScheduler(this);
+    private final PortalLinks portalLinks = new PortalLinks(this);
 
     private BackupProvider backupProvider = new SimpleBackupProvider();
 
@@ -166,6 +168,10 @@ public final class WorldsPlugin extends JavaPlugin implements PluginAccess, Worl
 
     public PaperLevelView levelView() {
         return levelView;
+    }
+
+    public PortalLinks portalLinks() {
+        return portalLinks;
     }
 
     public LegacyWorldRegistry legacyWorldRegistry() {
